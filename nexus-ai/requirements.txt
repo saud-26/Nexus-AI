@@ -1,0 +1,80 @@
+# ============================================
+# NEXUS AI — Complete Dependency Manifest
+# Optimized for RTX 3050 4GB / 16GB RAM / i7 H
+# ============================================
+
+# --- Backend Core ---
+fastapi
+uvicorn[standard]
+websockets
+python-multipart
+pydantic
+pydantic-settings
+httpx
+apscheduler
+
+# --- AI / LLM ---
+ollama
+langchain
+langchain-community
+langchain-ollama
+crewai
+langgraph
+
+# --- Data Science ---
+pandas
+numpy
+polars
+scikit-learn
+plotly
+matplotlib
+openpyxl
+
+# --- Document Processing ---
+pypdf2
+python-docx
+pdfplumber
+reportlab
+python-pptx
+pillow
+
+# --- Automation ---
+playwright
+pyautogui
+
+# --- Database ---
+supabase
+sqlalchemy
+chromadb
+redis
+
+# --- Google API (Email Agent) ---
+google-auth
+google-auth-oauthlib
+google-api-python-client
+
+# --- Voice ---
+openai-whisper
+sounddevice
+soundfile
+
+# --- Frontend ---
+streamlit
+streamlit-extras
+streamlit-option-menu
+
+# --- Utilities ---
+python-dotenv
+loguru
+tenacity
+aiofiles
+schedule
+
+# --- Embedding ---
+sentence-transformers
+
+# --- Web Search ---
+duckduckgo-search
+
+# --- Stats ---
+statsmodels
