@@ -62,7 +62,8 @@ class Settings(BaseSettings):
     # --- Google OAuth ---
     GOOGLE_CLIENT_ID: str = ""
     GOOGLE_CLIENT_SECRET: str = ""
-    GMAIL_REDIRECT_URI: str = "http://localhost:8000/auth/google/callback"
+    GOOGLE_CLIENT_SECRET_FILE: str = ""
+    GMAIL_REDIRECT_URI: str = "http://localhost:8080/"
 
     # --- Security ---
     SECRET_KEY: str = "change-me-in-production"

@@ -197,3 +197,49 @@ def top_correlations(df: pd.DataFrame, n: int = 10) -> List[Dict[str, Any]]:
     # Sort by absolute correlation descending
     pairs.sort(key=lambda x: abs(x["correlation"]), reverse=True)
     return pairs[:n]
+
+
+def business_chart(df: pd.DataFrame) -> Dict[str, Any]:
+    """
+    Build a simple business-friendly bar chart dataset from common sales columns.
+
+    The frontend can render this without Plotly by grouping one categorical column
+    against one numeric measure.
+    """
+    category_candidates = ["region", "category", "product", "sales_channel"]
+    value_candidates = ["revenue", "sales", "amount", "units_sold", "quantity", "profit"]
+
+    lower_to_original = {col.lower(): col for col in df.columns}
+    category_col = next((lower_to_original[col] for col in category_candidates if col in lower_to_original), None)
+    value_col = next((lower_to_original[col] for col in value_candidates if col in lower_to_original), None)
+
+    if not category_col:
+        object_cols = df.select_dtypes(include=["object", "category"]).columns.tolist()
+        category_col = object_cols[0] if object_cols else None
+    if not value_col:
+        numeric_cols = df.select_dtypes(include=[np.number]).columns.tolist()
+        value_col = numeric_cols[0] if numeric_cols else None
+    if not category_col or not value_col:
+        return {"type": "bar", "title": "No chartable category/value pair found", "data": []}
+
+    chart_df = df[[category_col, value_col]].dropna()
+    if chart_df.empty:
+        return {"type": "bar", "title": "No complete values available for chart", "data": []}
+
+    grouped = (
+        chart_df.groupby(category_col, dropna=True)[value_col]
+        .sum()
+        .sort_values(ascending=False)
+        .head(8)
+    )
+
+    return {
+        "type": "bar",
+        "title": f"{value_col} by {category_col}",
+        "category": category_col,
+        "value": value_col,
+        "data": [
+            {"label": str(label), "value": round(float(value), 2)}
+            for label, value in grouped.items()
+        ],
+    }

@@ -75,6 +75,9 @@ class ChatResponse(BaseModel):
     response: str
     session_id: str
     model: str
+    task_type: Optional[str] = None
+    data: Optional[Dict[str, Any]] = None
+    error: Optional[str] = None
     tokens_used: Optional[int] = None
     timestamp: datetime = Field(default_factory=datetime.utcnow)
 
